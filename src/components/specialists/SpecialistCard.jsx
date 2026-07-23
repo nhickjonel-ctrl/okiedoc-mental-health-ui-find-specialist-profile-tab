@@ -27,7 +27,11 @@ export default function SpecialistCard({ specialist, onSelect }) {
                 <div>
                     <p className="mh-spec-name">{displayName}</p>
                     <p className="mh-spec-specialty">{specialist.specialty}</p>
-                    <StarRating rating={specialist.rating ?? 0} />
+                    <StarRating
+                        rating={specialist.rating}
+                        reviews={specialist.reviews}
+                        showValue={true}
+                    />
                 </div>
             </div>
 

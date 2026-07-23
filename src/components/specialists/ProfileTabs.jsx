@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import {
-    ArrowRightIcon,
+    ChevronRight,
     AwardIcon,
     CheckIcon,
     GraduationCapIcon,
@@ -86,7 +86,7 @@ export function ServicesTab({ specialist }) {
                             })
                         }
                     >
-                        Book <ArrowRightIcon />
+                        Book <ChevronRight />
                     </button>
                 </div>
             ))}
@@ -198,10 +198,7 @@ export function ReviewsTab({ specialist }) {
                                 <strong style={{ fontSize: 13.5 }}>
                                     {r.label}
                                 </strong>
-                                <StarRating
-                                    rating={r.rating}
-                                    showValue={false}
-                                />
+                                <StarRating reviews={[r]} showValue />
                             </div>
                         </div>
                         <p className="mh-review-text">&quot;{r.text}&quot;</p>
@@ -244,7 +241,12 @@ export function CredentialsTab({ specialist }) {
             {groups.map(({ title, items, Icon }) => (
                 <div className="mh-cred-group" key={title}>
                     <p className="mh-section-title">
-                        <span style={{ color: "var(--mh-primary)", display: "flex" }}>
+                        <span
+                            style={{
+                                color: "var(--mh-primary)",
+                                display: "flex",
+                            }}
+                        >
                             <Icon />
                         </span>
                         {title}

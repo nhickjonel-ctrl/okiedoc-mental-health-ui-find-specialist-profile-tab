@@ -29,7 +29,7 @@ function BrainIcon({ size = 22 }) {
 }
 
 const navItems = [
-    { label: "Find a Specialist", path: "/find-specialist" },
+    { label: "Find a Specialist", path: "/" },
     { label: "Programs", path: "/programs" },
     { label: "Assessment", path: "/assessment" },
     { label: "Resources", path: "/resources" },

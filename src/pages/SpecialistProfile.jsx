@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import BookingSidebar from "../components/booking/BookingSidebar";
 import RequestCallbackModal from "../components/booking/RequestCallbackModal";
-import { ArrowLeftIcon, ShieldIcon } from "../components/icons/Icons";
+import { ArrowLeftIcon, ShieldIcon, ClockIcon, PinIcon } from "../components/icons/Icons";
 import {
     AboutTab,
     AvailabilityTab,
@@ -13,6 +13,7 @@ import {
 } from "../components/specialists/ProfileTabs";
 import StarRating from "../components/specialists/StarRating";
 import { specialistsData } from "../data/specialistsData";
+import { modeClass } from "../utils/modeClass";
 
 const TABS = [
     { id: "about", label: "About", Component: AboutTab, needsSpecialist: true },
@@ -47,9 +48,9 @@ export default function SpecialistProfile() {
     const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState("about");
     const [showCallback, setShowCallback] = useState(false);
-    const [selectedSchedule, setSelectedSchedule] = useState({ 
-        date: null, 
-        time: null 
+    const [selectedSchedule, setSelectedSchedule] = useState({
+        date: null,
+        time: null,
     });
 
     const specialist = (specialistsData || []).find((s) => s.id === id);
@@ -100,13 +101,33 @@ export default function SpecialistProfile() {
                                 <p className="mh-profile-specialty">
                                     {specialist.specialty}
                                 </p>
-                                <StarRating rating={specialist.rating ?? 0} />
+
+                                <div className="mh-rating-row">
+                                    <StarRating
+                                        reviews={specialist.reviews}
+                                        showValue={true}
+                                    />
+                                    <span className="mh-verified-inline">
+                                        Verified Specialist
+                                    </span>
+                                </div>
+
+                                <div className="mh-profile-meta">
+                                    <span className="mh-meta-item">
+                                        <ClockIcon /> {specialist.yearsExperience} Years
+                                    </span>
+                                    <span className="mh-meta-item">
+                                        <PinIcon /> {specialist.location}
+                                    </span>
+                                </div>
+
                                 <span className="mh-verified">
-                                    <ShieldIcon /> Verified Specialist
+                                    <ShieldIcon /> Credential Verified
                                 </span>
+
                                 <div className="mh-mode-row">
                                     {(specialist.modes || []).map((m) => (
-                                        <span className="mh-tag" key={m}>
+                                        <span className={modeClass(m)} key={m}>
                                             {m}
                                         </span>
                                     ))}

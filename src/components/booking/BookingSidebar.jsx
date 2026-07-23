@@ -117,7 +117,7 @@ export default function BookingSidebar({
 
             <span className="mh-field-label">Preferred Date</span>
             <div className="mh-date-row">
-                {dates.map((d, i) => {
+                {dates.slice(0, 6).map((d, i) => {
                     const isActive =
                         selectedDateValue &&
                         selectedDateValue.toDateString() === d.toDateString();
